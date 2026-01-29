@@ -1,0 +1,16 @@
+{
+  "scripts": {
+    "dev": "nuxi dev",
+    "build": "nuxi build",
+    "preview": "nuxi preview",
+    "postinstall": "nuxi prepare"
+  },
+  "devDependencies": {
+    "nuxt": "^4.3.0"
+  },
+  "dependencies": {
+    "@tabler/icons-vue": "^3.36.1",
+    "@tailwindcss/vite": "^4.1.18",
+    "tailwindcss": "^4.1.18"
+  }
+}
