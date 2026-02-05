@@ -1,12 +1,23 @@
 <script setup>
 import { ref } from 'vue'
-import { IconSearch,IconBell, IconMenuDeep, IconX} from '@tabler/icons-vue';
+import { IconSearch, IconBell, IconMenuDeep, IconX } from '@tabler/icons-vue';
+import { useRoute } from 'vue-router'
 
+const route = useRoute()
 const isOpen = ref(false)
+
+const navLinks = [
+  { name: 'index', path: '/' },
+  { name: 'Movies & Shows', path: '/movie-show' },
+  { name: 'Support', path: '/support' },
+  { name: 'Subscriptions', path: '/subscription' }
+]
+
+const isActive = (path) => route.path === path
 </script>
 
 <template>
-  <header class="fixed top-0 left-0 w-full z-50">
+  <header class="fixed top-0 left-0 w-full mt-10 md:mt-0 z-50">
     <div class="mx-4 lg:mx-20 xl:mx-40.5 py-4 flex items-center justify-between">
 
       <!-- LEFT: Logo -->
@@ -15,11 +26,20 @@ const isOpen = ref(false)
       </div>
 
       <!-- CENTER: Desktop Menu -->
-      <nav class="hidden lg:flex items-center gap-8 text-sm text-gray-300 bg-[#0F0F0F] px-2 py-2.5 border-4 rounded-xl border-[#1F1F1F]">
-        <a class="hover:text-white text-lg font-medium leading-[150%] bg-[#1A1A1A] border border-[#1A1A1A] px-6 py-3.5 rounded-lg cursor-pointer">Home</a>
-        <a class="hover:text-white text-lg font-medium leading-[150%] cursor-pointer">Movies & Shows</a>
-        <a class="hover:text-white text-lg font-medium leading-[150%] cursor-pointer">Support</a>
-        <a class="hover:text-white text-lg font-medium leading-[150%] cursor-pointer">Subscriptions</a>
+      <nav
+        class="hidden lg:flex items-center gap-8 text-sm text-gray-300 bg-[#0F0F0F] px-2 py-2.5 border-4 rounded-xl border-[#1F1F1F]"
+      >
+        <NuxtLink
+          v-for="link in navLinks"
+          :key="link.path"
+          :to="link.path"
+          class="text-lg font-medium leading-[150%] px-6 py-3.5 rounded-lg transition cursor-pointer"
+          :class="isActive(link.path)
+            ? 'text-white bg-[#1A1A1A] border border-[#1A1A1A]'
+            : 'hover:text-white'"
+        >
+          {{ link.name }}
+        </NuxtLink>
       </nav>
 
       <!-- RIGHT: Search (Desktop) + Menu (Mobile) -->
