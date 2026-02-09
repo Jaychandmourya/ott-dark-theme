@@ -4,7 +4,21 @@ import Movie from '../components/movies-shows/Movie.vue';
 import Show from '../components/movies-shows/Show.vue'
 import FreeTrialSection from '../components/FreeTrialSection'
 
+const isMobile = ref(false);
 const activeTab = ref<string>('movies')
+
+const checkScreen = () => {
+  isMobile.value = window.innerWidth < 1024; // lg breakpoint
+};
+
+onMounted(() => {
+  checkScreen();
+  window.addEventListener("resize", checkScreen);
+});
+
+onBeforeUnmount(() => {
+  window.removeEventListener("resize", checkScreen);
+});
 </script>
 
 <template>
@@ -50,14 +64,16 @@ const activeTab = ref<string>('movies')
         Shows
       </button>
     </div>
-    <!-- Movies section -->
-    <div v-if="activeTab === 'movies'" class="mt-10 lg:mt-15 xl:mt-25">
-      <Movie/>
+    <!-- MOBILE VIEW -->
+    <div v-if="isMobile" class="mt-10 lg:mt-15 xl:mt-25">
+      <Movie v-if="activeTab === 'movies'" />
+      <Show v-else />
     </div>
 
-    <!-- Movies section -->
-    <div v-else class="mt-10 lg:mt-15 xl:mt-25">
-      <Show/>
+    <!-- DESKTOP VIEW -->
+    <div v-else class="mt-10 lg:mt-15 xl:mt-25 space-y-20">
+      <Movie />
+      <Show />
     </div>
 
     <div class="mt-10 lg:mt-15 xl:mt-25">

@@ -9,8 +9,9 @@ import {
   rating4, rating45, rating5,
 } from '~/assets/dynamic-image-path/showsImages.ts'
 
+import { useRouter } from 'vue-router'
 
-
+const router = useRouter()
 const genres = ref([
   {
     id: 1,
@@ -175,7 +176,8 @@ const mustWatch = ref([
           <div
             v-for="item in genres"
             :key="item.id"
-            class="bg-[#1A1A1A] border border-[#262626] p-5 lg:p-6 xl:p-7.5 rounded-xl"
+            class="bg-[#1A1A1A] border border-[#262626] p-5 lg:p-6 xl:p-7.5 rounded-xl cursor-pointer"
+            @click="router.push({path:'/show-details'})"
           >
             <img
               :src="item.image"
@@ -221,7 +223,8 @@ const mustWatch = ref([
           <div
             v-for="item in popularGenres"
             :key="item.id"
-            class="bg-[#1A1A1A] border border-[#262626] p-5 lg:p-6 xl:p-7.5 rounded-xl"
+            class="bg-[#1A1A1A] border border-[#262626] p-5 lg:p-6 xl:p-7.5 rounded-xl cursor-pointer"
+            @click="router.push({path:'/show-details'})"
           >
             <img
               :src="item.image"
@@ -269,7 +272,8 @@ const mustWatch = ref([
           <div
             v-for="item in trending"
             :key="item.id"
-            class="bg-[#1A1A1A] border border-[#262626] p-5 lg:p-6 xl:p-7.5 rounded-xl flex flex-col gap-3 lg:gap-4 xl:gap-5"
+            class="bg-[#1A1A1A] border border-[#262626] p-5 lg:p-6 xl:p-7.5 rounded-xl flex flex-col gap-3 lg:gap-4 xl:gap-5 cursor-pointer"
+            @click="router.push({path:'/show-details'})"
           >
             <img
               :src="item.image"
@@ -320,7 +324,8 @@ const mustWatch = ref([
           <div
             v-for="item in newRelease"
             :key="item.id"
-            class="bg-[#1A1A1A] border border-[#262626] p-5 lg:p-6 xl:p-7.5 rounded-xl flex flex-col gap-3 lg:gap-4 xl:gap-5"
+            class="bg-[#1A1A1A] border border-[#262626] p-5 lg:p-6 xl:p-7.5 rounded-xl flex flex-col gap-3 lg:gap-4 xl:gap-5 cursor-pointer"
+            @click="router.push({path:'/show-details'})"
           >
             <img
               :src="item.image"
@@ -371,7 +376,8 @@ const mustWatch = ref([
           <div
             v-for="item in mustWatch"
             :key="item.id"
-            class="bg-[#1A1A1A] border border-[#262626] p-5 lg:p-6 xl:p-7.5 rounded-xl flex flex-col gap-3 lg:gap-4 xl:gap-5"
+            class="bg-[#1A1A1A] border border-[#262626] p-5 lg:p-6 xl:p-7.5 rounded-xl flex flex-col gap-3 lg:gap-4 xl:gap-5 cursor-pointer"
+            @click="router.push({path:'/show-details'})"
           >
             <img
               :src="item.image"

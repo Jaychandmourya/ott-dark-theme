@@ -2,12 +2,17 @@
 import { IconPlayerPlayFilled, IconArrowNarrowLeft, IconArrowNarrowRight } from '@tabler/icons-vue';
 import AccordionItem from "./AccordionItem.vue";
 import FreeTrialSection from '../components/FreeTrialSection'
-import img1 from '../assets/images/home/categories/cate-image1.png'
-import img2 from '../assets/images/home/categories/cate-image2.png'
-import img3 from '../assets/images/home/categories/cate-image3.png'
-import img4 from '../assets/images/home/categories/cate-image4.png'
-import img5 from '../assets/images/home/categories/cate-image5.png'
-import smartPhones from '../assets/images/home/streaming-icon/smart-phones.svg'
+import img1 from '~/assets/images/home/categories/cate-image1.png'
+import img2 from '~/assets/images/home/categories/cate-image2.png'
+import img3 from '~/assets/images/home/categories/cate-image3.png'
+import img4 from '~/assets/images/home/categories/cate-image4.png'
+import img5 from '~/assets/images/home/categories/cate-image5.png'
+import smartPhones from '~/assets/images/home/streaming-icon/smart-phones.svg'
+import tablet from '~/assets/images/home/streaming-icon/tablet.svg'
+import smartTv from '~/assets/images/home/streaming-icon/smart-tv.svg'
+import laptop from '~/assets/images/home/streaming-icon/laptop.svg'
+import gaming from '~/assets/images/home/streaming-icon/gaming.svg'
+import VR from '~/assets/images/home/streaming-icon/VR.svg'
 const categories = ref([
   {
     id: 1,
@@ -45,27 +50,27 @@ const streaming = ref([
   {
     id: 2,
     name: 'Tablet',
-    image: smartPhones,
+    image: tablet,
   },
   {
     id: 3,
-    name: 'Tablet',
-    image: smartPhones,
+    name: 'Smart TV',
+    image: smartTv,
   },
   {
     id: 4,
-    name: 'Tablet',
-    image: smartPhones,
+    name: 'Laptops',
+    image: laptop,
   },
   {
     id: 5,
-    name: 'Tablet',
-    image: smartPhones,
+    name: 'Gaming Consoles',
+    image: gaming,
   },
   {
     id: 6,
-    name: 'Tablet',
-    image: smartPhones,
+    name: 'VR Headsets',
+    image: VR,
   },
 ])
 
@@ -241,7 +246,7 @@ const toggleAccordion = (index) => {
           <AccordionItem
             v-for="(item, i) in rightItems"
             :key="i + 4"
-            :index="String(i + 5)"
+            :index="String(i + 5).padStart(2, '0')"
             :title="item.title"
             :description="item.description"
             :isOpen="openIndex === i + 4"

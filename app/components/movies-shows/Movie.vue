@@ -8,9 +8,10 @@ import {
   mustWatch1, mustWatch2, mustWatch3, mustWatch4,
   rating4, rating45,
 } from '~/assets/dynamic-image-path/moviesImages.ts';
+import { useRouter } from 'vue-router'
 
 
-
+const router = useRouter()
 const genres = ref([
   {
     id: 1,
@@ -182,7 +183,8 @@ const mustWatch = ref([
           <div
             v-for="item in genres"
             :key="item.id"
-            class="bg-[#1A1A1A] border border-[#262626] p-5 lg:p-6 xl:p-7.5 rounded-xl"
+            class="bg-[#1A1A1A] border border-[#262626] p-5 lg:p-6 xl:p-7.5 rounded-xl cursor-pointer"
+            @click="router.push({path:'/movie-details'})"
           >
             <img
               :src="item.image"
@@ -231,7 +233,8 @@ const mustWatch = ref([
           <div
             v-for="item in popularGenres"
             :key="item.id"
-            class="bg-[#1A1A1A] border border-[#262626] p-5 lg:p-6 xl:p-7.5 rounded-xl"
+            class="bg-[#1A1A1A] border border-[#262626] p-5 lg:p-6 xl:p-7.5 rounded-xl cursor-pointer"
+            @click="router.push({path:'/movie-details'})"
           >
             <img
               :src="item.image"
@@ -280,7 +283,8 @@ const mustWatch = ref([
           <div
             v-for="item in trending"
             :key="item.id"
-            class="bg-[#1A1A1A] border border-[#262626] p-5 lg:p-6 xl:p-7.5 rounded-xl flex flex-col gap-3 lg:gap-4 xl:gap-5"
+            class="bg-[#1A1A1A] border border-[#262626] p-5 lg:p-6 xl:p-7.5 rounded-xl flex flex-col gap-3 lg:gap-4 xl:gap-5 cursor-pointer"
+            @click="router.push({path:'/movie-details'})"
           >
             <img
               :src="item.image"
@@ -376,7 +380,8 @@ const mustWatch = ref([
           <div
             v-for="item in mustWatch"
             :key="item.id"
-            class="bg-[#1A1A1A] border border-[#262626] p-5 lg:p-6 xl:p-7.5 rounded-xl flex flex-col gap-3 lg:gap-4 xl:gap-5"
+            class="bg-[#1A1A1A] border border-[#262626] p-5 lg:p-6 xl:p-7.5 rounded-xl flex flex-col gap-3 lg:gap-4 xl:gap-5 cursor-pointer"
+            @click="router.push({path:'/movie-details'})"
           >
             <img
               :src="item.image"

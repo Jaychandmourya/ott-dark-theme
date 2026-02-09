@@ -13,7 +13,19 @@ const navLinks = [
   { name: 'Subscriptions', path: '/subscription' }
 ]
 
-const isActive = (path) => route.path === path
+const isActive = (path) => {
+  // Exact match
+  if (route.path === path) return true;
+
+  // Keep Movies & Shows active on detail pages
+  if (
+    path === "/movie-show" && route.path === "/show-details" || route.path === "/movie-details"
+  ) {
+    return true;
+  }
+
+  return false;
+};
 </script>
 
 <template>
@@ -33,7 +45,7 @@ const isActive = (path) => route.path === path
           v-for="link in navLinks"
           :key="link.path"
           :to="link.path"
-          class="text-lg font-medium leading-[150%] px-6 py-3.5 rounded-lg transition cursor-pointer"
+          class="text-lg font-medium leading-[150%] px-6 py-3.5 rounded-lg cursor-pointer header-link"
           :class="isActive(link.path)
             ? 'text-white bg-[#1A1A1A] border border-[#1A1A1A]'
             : 'hover:text-white'"
@@ -125,4 +137,8 @@ const isActive = (path) => route.path === path
 .animate-slideDown {
   animation: slideDown 0.3s ease-out;
 }
+
+/* .router-link-active:focus-visible {
+    outline: -webkit-focus-ring-color auto 0px !important;
+} */
 </style>
