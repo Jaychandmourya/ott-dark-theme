@@ -6,6 +6,10 @@ export default defineNuxtConfig({
   devtools: { enabled: true },
   css: ['~/assets/css/main.css'],
   vite: {
+    server: {
+      host: true,
+      port: 3000
+    },
     plugins: [
       tailwindcss(),
     ],

@@ -3,7 +3,8 @@
     "dev": "nuxi dev",
     "build": "nuxi build",
     "preview": "nuxi preview",
-    "postinstall": "nuxi prepare"
+    "postinstall": "nuxi prepare",
+    "start": "node .output/server/index.mjs"
   },
   "devDependencies": {
     "@types/vue-tel-input": "^2.1.7",

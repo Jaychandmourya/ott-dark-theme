@@ -29,23 +29,23 @@ const isActive = (path) => {
 </script>
 
 <template>
-  <header class="fixed top-0 left-0 w-full mt-10 md:mt-0 z-50">
+  <header class="fixed top-0 left-0 right-0 w-full mt-10 md:mt-0 z-50">
     <div class="mx-4 lg:mx-20 xl:mx-40.5 py-4 flex items-center justify-between">
 
       <!-- LEFT: Logo -->
-      <div class="flex items-center gap-2 flex-1">
+      <div class="flex items-center gap-2">
         <img src="~/assets/images/logo.png" class="w-41.5 xl:w-49.75"/>
       </div>
 
       <!-- CENTER: Desktop Menu -->
       <nav
-        class="hidden lg:flex items-center gap-8 text-sm text-gray-300 bg-[#0F0F0F] px-2 py-2.5 border-4 rounded-xl border-[#1F1F1F]"
+        class="hidden lg:flex items-center gap-2.5 xl:gap-8 text-sm text-gray-300 bg-[#0F0F0F] px-2 py-2.5 border-4 rounded-xl border-[#1F1F1F]"
       >
         <NuxtLink
           v-for="link in navLinks"
           :key="link.path"
           :to="link.path"
-          class="text-lg font-medium leading-[150%] px-6 py-3.5 rounded-lg cursor-pointer header-link"
+          class="text-sm xl:text-lg font-medium leading-[150%] py-3 px-5 xl:px-6 xl:py-3.5 rounded-lg cursor-pointer header-link"
           :class="isActive(link.path)
             ? 'text-white bg-[#1A1A1A] border border-[#1A1A1A]'
             : 'hover:text-white'"
@@ -55,12 +55,12 @@ const isActive = (path) => {
       </nav>
 
       <!-- RIGHT: Search (Desktop) + Menu (Mobile) -->
-      <div class="flex items-center gap-4 flex-1 justify-end">
+      <div class="flex items-center gap-4">
 
         <!-- Search Icon (Desktop only) -->
-        <div class="hidden lg:flex items-center text-white gap-7.5">
-          <IconSearch size="34"/>
-          <IconBell size="34"/>
+        <div class="hidden lg:flex items-center text-white gap-3.5 xl:gap-7.5">
+          <IconSearch class="w-6 xl:w-8.5 h-6 xl:h-8.5"/>
+          <IconBell class="w-6 xl:w-8.5 h-6 xl:h-8.5"/>
         </div>
 
         <!-- Hamburger (Mobile only) -->
@@ -101,12 +101,18 @@ const isActive = (path) => {
 
           <!-- Mobile Nav -->
           <nav class="flex flex-col gap-3 text-lg text-gray-300">
-            <a class="text-white bg-[#1A1A1A] border border-[#1A1A1A] py-2 px-3 rounded-lg">Home</a>
-            <a class="hover:text-white">Movies & Shows</a>
-            <a class="hover:text-white">Support</a>
-            <a class="hover:text-white">Subscriptions</a>
+            <NuxtLink
+              v-for="link in navLinks"
+              :key="link.path"
+              :to="link.path"
+              class="hover:text-white"
+              :class="isActive(link.path)
+                ? 'text-white bg-[#1A1A1A] border border-[#1A1A1A] py-2 px-3 rounded-lg'
+                : 'hover:text-white'"
+            >
+              {{ link.name }}
+            </NuxtLink>
           </nav>
-
         </div>
       </div>
     </transition>

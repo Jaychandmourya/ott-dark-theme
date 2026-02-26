@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import FreeTrialSection from '../components/FreeTrialSection'
 
-const activePlan = ref('standard')
+const billingType = ref<string>('monthly')
+const activePlan = ref<string>('standard')
 const plans = ref([
   {
     id: 1,
@@ -160,6 +161,24 @@ const mobilePlanData = ref({
 })
 
 const plan = computed(() => mobilePlanData.value[activePlan.value])
+
+const yearlyPlans = computed(() =>
+  plans.value.map(plan => ({
+    ...plan,
+    price: +(plan.price * 12 * 0.8).toFixed(2)
+  }))
+)
+
+const activePlans = computed(() =>
+  billingType.value === 'monthly'
+    ? plans.value
+    : yearlyPlans.value
+)
+
+const selectBilling = (type: string) => {
+  billingType.value = type
+}
+
 </script>
 
 <template>
@@ -173,14 +192,32 @@ const plan = computed(() => mobilePlanData.value[activePlan.value])
           <p class="text-sm lg:text-[16px] xl:text-lg text-[#999999] max-w-324.25">Join StreamVibe and select from our flexible subscription options tailored to suit your viewing preferences. Get ready for non-stop entertainment!</p>
         </div>
         <div class="bg-[#0F0F0F] p-2 xl:p-2.5 border border-[#262626] rounded-[10px] text-white w-full md:w-fit flex">
-          <button class="text-sm xl:text-lg font-medium bg-[#1F1F1F] py-2 xl:py-3.5 px-5 xl:px-6 rounded-[10px] w-full">Monthly</button>
-          <button class=" text-[#999999] text-sm xl:text-lg font-medium py-2 xl:py-3.5 px-5 xl:px-6 rounded-[10px] w-full">Yearly</button>
+
+          <button
+            class="text-sm xl:text-lg font-medium  py-2 xl:py-3.5 px-5 xl:px-6 rounded-[10px] w-full cursor-pointer"
+            :class="billingType === 'monthly'
+              ? 'bg-[#1F1F1F]'
+              : 'bg-black'"
+            @click="selectBilling('monthly')"
+          >
+            Monthly
+          </button>
+
+          <button
+            class="text-sm xl:text-lg font-medium py-2 xl:py-3.5 px-5 xl:px-6 rounded-[10px] w-full cursor-pointer"
+            :class="billingType === 'yearly'
+              ? 'bg-[#1F1F1F]'
+              : 'bg-black'"
+            @click="selectBilling('yearly')"
+          >
+            Yearly
+          </button>
         </div>
       </div>
       <!-- the plan div -->
       <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 lg:gap-6 xl:gap-7.5 w-full">
         <div
-          v-for="plan in plans"
+          v-for="plan in activePlans"
           :key="plan.id"
           class="bg-[#1A1A1A] border border-[#262626] p-6 lg:p-10 xl:p-12.5 rounded-xl text-white flex flex-col w-fit gap-7.5 lg:gap-10 xl:gap-12.5"
         >
@@ -189,7 +226,7 @@ const plan = computed(() => mobilePlanData.value[activePlan.value])
             <p class="text-sm lg:text-base xl:text-lg text-[#999999]">{{ plan.description }}</p>
           </div>
           <div>
-            <p class="text-[24px] lg:text-[30px] xl:text-[40px] font-semibold text-white">${{ plan.price }} <span class="text-[#999999] text-sm lg:text-base xl:text-lg font-medium">/month</span></p>
+            <p class="text-[24px] lg:text-[30px] xl:text-[40px] font-semibold text-white">${{ plan.price }} <span class="text-[#999999] text-sm lg:text-base xl:text-lg font-medium">/{{ billingType === 'monthly' ? 'month' : 'year' }}</span></p>
           </div>
           <div class="flex gap-5">
             <button class="text-sm xl:text-lg font-semibold bg-[#141414] border border-[#262626] px-4 xl:px-6 py-3.5 xl:py-4.5 rounded-lg">Start Free Trial</button>
